@@ -19,7 +19,8 @@ const employeeSchema = new mongoose.Schema(
       type: String,
       required: true,
       lowercase: true,
-      trim: true
+      trim: true,
+      maxlength: 254
     },
     position: {
       type: String,
@@ -41,6 +42,15 @@ const employeeSchema = new mongoose.Schema(
       required: true,
       trim: true,
       maxlength: 100
+    },
+    profile_picture: {
+      type: String,
+      default: ''
+    },
+    profile_picture_id: {
+      type: String,
+      default: '',
+      select: false
     },
     user: {
       type: mongoose.Schema.Types.ObjectId,

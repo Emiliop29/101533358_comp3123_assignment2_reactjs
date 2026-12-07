@@ -1,0 +1,227 @@
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1e293b;
+  background-color: #f1f5f9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+main {
+  min-height: calc(100vh - 70px);
+}
+
+/* Navigation */
+
+.navbar {
+  min-height: 70px;
+  background-color: #0f172a !important;
+  padding: 15px 0;
+}
+
+.navbar-brand {
+  font-size: 1.2rem;
+  letter-spacing: 0.3px;
+}
+
+/* Cards */
+
+.card {
+  border: none;
+  border-radius: 12px;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.card-header {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.shadow-sm {
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06) !important;
+}
+
+.shadow {
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.10) !important;
+}
+
+/* Typography */
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  color: #0f172a;
+}
+
+.card-header.bg-dark h4 {
+  color: #ffffff;
+}
+
+.text-muted {
+  color: #64748b !important;
+}
+
+/* Forms */
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.form-control {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 0.95rem;
+}
+
+.form-control:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Buttons */
+
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 9px 16px;
+  transition: background-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.btn-danger {
+  background-color: #dc2626;
+  border-color: #dc2626;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Employee table */
+
+.table {
+  font-size: 0.9rem;
+}
+
+.table thead th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 15px;
+}
+
+.table tbody td {
+  padding: 15px;
+  vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.table-responsive {
+  border-radius: 0 0 12px 12px;
+}
+
+/* Employee pictures */
+
+.rounded-circle {
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Notifications */
+
+.alert {
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.badge {
+  padding: 8px 12px;
+  font-weight: 500;
+}
+
+/* Links */
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .navbar-brand {
+    font-size: 1rem;
+    white-space: normal;
+  }
+
+  .navbar .container {
+    gap: 12px;
+  }
+
+  .container.py-5 {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+  }
+
+  .table {
+    font-size: 0.85rem;
+  }
+
+  .card-body {
+    padding: 18px !important;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .btn {
+    font-size: 0.85rem;
+  }
+}
