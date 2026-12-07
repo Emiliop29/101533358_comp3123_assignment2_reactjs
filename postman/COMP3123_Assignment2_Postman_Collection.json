@@ -1,4 +1,4 @@
-{
+﻿{
   "info": {
     "_postman_id": "0ec69606-16aa-4a57-bc70-ec0c9f712d16",
     "name": "COMP3123 Assignment 2",
@@ -14,7 +14,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"username\": \"testusera\",\r\n  \"email\": \"usera@example.com\",\r\n  \"password\": \"{{password_b}}\"\r\n}",
+          "raw": "{\r\n  \"username\": \"testusera\",\r\n  \"email\": \"usera@example.com\",\r\n  \"password\": \"{{password_a}}\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -45,7 +45,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"username\": \"testusera2\",\r\n  \"password\": \"{{password_b}}\"\r\n}",
+          "raw": "{\r\n  \"username\": \"testusera2\",\r\n  \"password\": \"{{password_a}}\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -514,24 +514,252 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "15 - Production Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://comp3123-assignment2-backend.vercel.app/health",
+          "protocol": "https",
+          "host": [
+            "comp3123-assignment2-backend",
+            "vercel",
+            "app"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "17 - Unauthorized Update User A",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0h19}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"first_name\": \"Carlos\",\r\n  \"last_name\": \"Sosa\",\r\n  \"email\": \"employee@example.com\",\r\n  \"position\": \"IT\",\r\n  \"salary\": 85000,\r\n  \"date_of_joining\": \"2026-01-01\",\r\n  \"department\": \"IT\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://comp3123-assignment2-backend.vercel.app/api/v1/emp/employees/6b15ea18f8c47060fb7bcb45",
+          "protocol": "https",
+          "host": [
+            "comp3123-assignment2-backend",
+            "vercel",
+            "app"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees",
+            "6b15ea18f8c47060fb7bcb45"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "18 - Unauthorized Delete User A",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0h19}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://comp3123-assignment2-backend.vercel.app/api/v1/emp/employees?eid=6b15ea18f8c47060fb7bcb45",
+          "protocol": "https",
+          "host": [
+            "comp3123-assignment2-backend",
+            "vercel",
+            "app"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees"
+          ],
+          "query": [
+            {
+              "key": "eid",
+              "value": "6b15ea18f8c47060fb7bcb45"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "19 - Update Employee Profile Picture",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0adr}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "first_name",
+              "value": "John",
+              "type": "text"
+            },
+            {
+              "key": "last_name",
+              "value": "Smith",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "john.smith@example.com",
+              "type": "text"
+            },
+            {
+              "key": "position",
+              "value": "Software Developer",
+              "type": "text"
+            },
+            {
+              "key": "salary",
+              "value": "75000",
+              "type": "text"
+            },
+            {
+              "key": "date_of_joining",
+              "value": "2026-01-15",
+              "type": "text"
+            },
+            {
+              "key": "department",
+              "value": "Engineering",
+              "type": "text"
+            },
+            {
+              "key": "profile_picture",
+              "type": "file",
+              "src": [
+                "/C:/Users/cbarr/OneDrive/Pictures/Screenshots/gitAdd_Commit_Push.png.png"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/emp/employees/6b1574f1f8c47060fb7bcb41",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees",
+            "6b1574f1f8c47060fb7bcb41"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "20 - Verify Employee Profile Picture",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0adr}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/emp/employees/6b1574f1f8c47060fb7bcb41",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees",
+            "6b1574f1f8c47060fb7bcb41"
+          ]
+        }
+      },
+      "response": []
     }
   ],
-      "variable": [
-        {
-            "key": "json_web_token_16hw",
-            "value": ""
-        },
-        {
-            "key": "json_web_token_16k7",
-            "value": ""
-        },
-        {
-            "key": "password_a",
-            "value": ""
-        },
-        {
-            "key": "password_b",
-            "value": ""
-        }
-    ]
+  "variable": [
+    {
+      "key": "json_web_token_16hw",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_16k7",
+      "secret": true
+    },
+    {
+      "key": "base_url",
+      "value": ""
+    },
+    {
+      "key": "json_web_token_0h19",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0adr",
+      "secret": true
+    }
+  ]
 }
