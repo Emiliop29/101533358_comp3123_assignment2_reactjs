@@ -1,207 +1,196 @@
-# COMP3123 Assignment 1 — Employee Management REST API
+# COMP3123 Assignment 2 - Employee Management System
+
+## Student Information
+
+- Name: Carlos Emiliano Barron Sosa
+- Student ID: 101533358
+- Course: COMP3123 - Full Stack Development
+- Assignment: 2
 
 ## Project Description
 
-This project is a RESTful Employee Management API developed for COMP3123 Assignment 1.
+A full-stack Employee Management System developed using
+ReactJS, Node.js, Express, and MongoDB.
 
-The application allows users to register, log in, and manage employee records. Authentication is implemented using JSON Web Tokens (JWT), and employee records are associated with their respective owners.
+The application allows authenticated users to manage
+employee records, search employees by department or
+position, and upload employee profile pictures using
+Cloudinary.
+
+## Live Deployment
+
+Frontend:
+https://comp3123-assignment2-frontend.vercel.app
+
+Backend:
+https://comp3123-assignment2-backend.vercel.app
+
+Backend Health Check:
+https://comp3123-assignment2-backend.vercel.app/health
+
+GitHub Repository:
+https://github.com/Emiliop29/101533358_comp3123_assignment2_reactjs
+
+## Features
+
+- User registration
+- User login and logout
+- JWT authentication
+- Protected routes
+- Employee list
+- Add new employees
+- View employee details
+- Update employee information
+- Delete employees
+- Search employees by department
+- Search employees by position
+- Employee profile picture upload
+- Cloudinary image storage
+- User-specific employee records
+- Form validation
+- Responsive user interface
+- MongoDB Atlas database
+- Vercel deployment
 
 ## Technologies Used
 
+### Frontend
+
+- ReactJS
+- Vite
+- React Router DOM
+- Axios
+- Bootstrap
+- CSS
+
+### Backend
+
 - Node.js
 - Express.js
-- MongoDB Atlas
+- MongoDB
 - Mongoose
 - JSON Web Token (JWT)
-- bcryptjs
-- express-validator
+- Multer
+- Cloudinary
 - Helmet
-- express-rate-limit
-- Morgan
-- dotenv
-- Postman
+- CORS
+
+### Deployment
+
 - Vercel
+- MongoDB Atlas
+- Cloudinary
+- GitHub
 
 ## Project Structure
 
 ```text
-Comp3123/
-├── config/
-│   └── db.js
-├── controllers/
-│   ├── employeeController.js
-│   └── userController.js
-├── middleware/
-│   ├── authMiddleware.js
-│   ├── errorMiddleware.js
-│   └── rateLimiter.js
-├── models/
-│   ├── employee.js
-│   └── user.js
-├── routes/
-│   ├── employeeRoutes.js
-│   └── userRoutes.js
-├── server.js
-├── package.json
-├── package-lock.json
-├── .env.example
+101533358_comp3123_assignment2_reactjs/
+├── backend/
+├── frontend/
+├── evidence/
+├── postman/
 ├── .gitignore
 └── README.md
 ```
 
-## Installation
+## API Endpoints
 
-1. Clone the GitHub repository.
-2. Open the project folder.
-3. Install dependencies:
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /api/v1/user/signup | Register a user |
+| POST | /api/v1/user/login | Authenticate a user |
+| GET | /api/v1/emp/employees | Get employees |
+| POST | /api/v1/emp/employees | Create an employee |
+| GET | /api/v1/emp/employees/:eid | Get employee details |
+| PUT | /api/v1/emp/employees/:eid | Update an employee |
+| DELETE | /api/v1/emp/employees?eid=ID | Delete an employee |
+| GET | /api/v1/emp/employees/search | Search employees |
+| GET | /health | API health check |
+
+Employee endpoints require a valid JWT bearer token.
+
+## Local Installation
+
+### Clone the repository
 
 ```bash
+git clone https://github.com/Emiliop29/101533358_comp3123_assignment2_reactjs.git
+cd 101533358_comp3123_assignment2_reactjs
+```
+
+### Backend Setup
+
+```bash
+cd backend
 npm install
 ```
 
-4. Create a `.env` file based on `.env.example`.
-5. Configure the MongoDB connection string and JWT secret.
-6. Start the application:
+Create a `.env` file inside the backend directory:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+CORS_ORIGIN=http://localhost:5173
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+```
+
+Start the backend:
 
 ```bash
 npm start
 ```
 
-The local API runs at:
+### Frontend Setup
 
-```text
-http://localhost:3000
+Open a separate terminal:
+
+```bash
+cd frontend
+npm install
 ```
 
-## Environment Variables
+Create a `.env` file inside the frontend directory:
 
-The application uses environment variables to protect sensitive configuration information.
-
-Configure the required MongoDB connection string, JWT secret, and application port in `.env`.
-
-Do not commit `.env` or real credentials to GitHub.
-
-## API Endpoints
-
-### User Authentication
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/v1/user/signup` | Register a new user |
-| POST | `/api/v1/user/login` | Authenticate and receive JWT |
-
-### Employee Management
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/v1/emp/employees` | Retrieve employees |
-| POST | `/api/v1/emp/employees` | Create an employee |
-| GET | `/api/v1/emp/employees/:id` | Retrieve employee by ID |
-| PUT | `/api/v1/emp/employees/:id` | Update an employee |
-| DELETE | `/api/v1/emp/employees?id=:id` | Delete an employee |
-
-Employee endpoints require JWT authentication.
-
-## Authentication and Authorization
-
-Users authenticate with their username and password. Successful login returns a JWT.
-
-Protected requests must include the following header:
-
-```text
-Authorization: Bearer YOUR_JWT_TOKEN
+```env
+VITE_API_URL=http://localhost:5000/api/v1
 ```
 
-Employee records are associated with their owners using a MongoDB user ObjectId.
+Start the frontend:
 
-The API enforces employee ownership. A user cannot retrieve, modify, or delete employees belonging to another user.
-
-## Security Features
-
-- Password hashing using bcryptjs
-- JWT authentication
-- Employee ownership authorization
-- Helmet HTTP security headers
-- Rate limiting
-- Request input validation
-- Centralized error handling
-- Environment-based configuration
-
-The employee API rate limiter is configured for 100 requests per 15-minute window. Excessive requests return HTTP 429.
-
-## Error Handling
-
-The API handles scenarios including:
-
-- Duplicate users
-- Incorrect login credentials
-- Missing or invalid JWT
-- Invalid employee IDs
-- Invalid employee input
-- Missing employees
-- Unauthorized access to another user's employees
-- Unknown endpoints
-- Excessive API requests
-
-## Logging
-
-Morgan records HTTP request information during local execution, including request methods, paths, status codes, and response times.
-
-Application startup also logs database connection and server startup status.
-
-Sensitive credentials and JWT secrets should not be included in application logs.
-
-## Health Check
-
-Endpoint:
-
-```text
-GET /health
+```bash
+npm run dev
 ```
 
-Expected successful response:
+Open http://localhost:5173 in your browser.
 
-```json
-{
-  "status": "success",
-  "message": "COMP3123 Assignment 1 API is running"
-}
-```
+## Security
 
-## MongoDB Database
+- JWT-based authentication
+- Password hashing
+- Protected employee API endpoints
+- User-specific employee records
+- Environment variables for sensitive credentials
+- API rate limiting
+- Helmet security middleware
+- Image file type and size validation
 
-Database name:
+## Testing
 
-```text
-comp3123_assignment1
-```
+The application was tested using Postman and browser-based
+functional testing.
 
-Collections:
+Testing includes authentication, employee CRUD operations,
+employee search, user isolation, protected routes,
+profile picture uploads, and production deployment.
 
-- `users`
-- `employees`
+## Author
 
-User passwords are stored as bcrypt hashes.
+Carlos Emiliano Barron Sosa
 
-Employee documents include a `user` field referencing the employee owner's user ObjectId, along with creation and update timestamps.
+George Brown College
 
-## Postman Testing
-
-The API was tested using Postman for successful and unsuccessful requests.
-
-Tests include user registration, login, employee CRUD operations, JWT authentication, input validation, duplicate registration, invalid credentials, rate limiting, and two-user ownership authorization.
-
-The exported Postman collection and supporting screenshots are included in the assignment submission.
-
-## Deployment
-
-The application is deployed on Vercel.
-
-**Live API:**
-
-https://comp-3123-assignment1-chi.vercel.app
-
-**Health Check:**
-
-https://comp-3123-assignment1-chi.vercel.app/health
-
+COMP3123 - Full Stack Development
